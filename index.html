@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人主页</title>
+    <title>✨ 我愛JXQ ✨</title>
     <style>
-        /* 全局样式定义 */
+        /* 全局精美樣式定義 */
         :root {
-            --primary-color: #2563eb;
-            --text-color: #1e293b;
-            --bg-color: #f8fafc;
-            --card-bg: #ffffff;
+            --primary-pink: #ff6b81;
+            --secondary-pink: #ff4757;
+            --pastel-bg: linear-gradient(135deg, #fff5f5 0%, #fff0f6 100%);
+            --card-shadow: 0 10px 30px rgba(255, 107, 129, 0.15);
+            --text-dark: #2f3542;
         }
 
         * {
@@ -19,227 +20,243 @@
             box-sizing: border-box;
         }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            line-height: 1.6;
+        html {
+            scroll-behavior: smooth;
         }
 
-        /* 导航栏 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+            color: var(--text-dark);
+            background: var(--pastel-bg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* 導覽欄 */
         nav {
-            background-color: var(--card-bg);
-            padding: 1rem 2rem;
-            position: sticky;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 2rem;
+            position: fixed;
             top: 0;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            z-index: 100;
+            z-index: 1000;
         }
 
         nav .logo {
-            font-size: 1.25rem;
-            font-weight: bold;
-            color: var(--primary-color);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-pink);
+            letter-spacing: 1px;
         }
 
         nav ul {
             display: flex;
             list-style: none;
-            gap: 1.5rem;
+            gap: 2rem;
         }
 
         nav a {
             text-decoration: none;
-            color: var(--text-color);
+            color: var(--text-dark);
             font-weight: 500;
-            transition: color 0.3s;
+            font-size: 1rem;
+            transition: all 0.3s ease;
         }
 
         nav a:hover {
-            color: var(--primary-color);
+            color: var(--primary-pink);
         }
 
-        /* 核心布局容器 */
-        .container {
-            max-width: 1000px;
-            margin: 2rem auto;
-            padding: 0 1.5rem;
-        }
-
-        /* 个人简介区 */
-        .header-section {
-            text-align: center;
-            padding: 4rem 1rem;
-            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
-            border-radius: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background-color: var(--primary-color);
-            margin: 0 auto 1.5rem;
+        /* 首頁核心視覺區 */
+        .hero {
+            height: 100vh;
             display: flex;
-            align-items: center;
+            flex-direction: column;
             justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        /* 粉色大字「我愛JXQ」樣式 */
+        .love-title {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--primary-pink);
+            text-shadow: 0 4px 15px rgba(255, 107, 129, 0.3);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            animation: pulse 2.5s infinite ease-in-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #747d8c;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 浮動按鈕 */
+        .cta-btn {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--secondary-pink) 100%);
             color: white;
-            font-size: 2rem;
-            font-weight: bold;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            padding: 0.8rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
         }
 
-        .header-section h1 {
-            font-size: 2.5rem;
-            margin-bottom: 0.5rem;
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 71, 87, 0.6);
         }
 
-        .header-section p {
-            color: #64748b;
-            font-size: 1.1rem;
+        /* 內容容器 */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem;
         }
 
-        /* 板块通用样式 */
+        /* 精美卡片板塊 */
         .section {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: 1rem;
-            margin-bottom: 2rem;
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            background: rgba(255, 255, 255, 0.9);
+            padding: 3rem;
+            border-radius: 24px;
+            margin-bottom: 4rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 192, 203, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
         }
 
         .section h2 {
+            font-size: 2rem;
+            color: var(--secondary-pink);
             margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-
-        .section h2::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 4px;
-            background-color: var(--primary-color);
-            border-radius: 2px;
-        }
-
-        /* 标签样式 */
-        .tags {
             display: flex;
-            flex-wrap: wrap;
+            align-items: center;
             gap: 0.5rem;
         }
 
-        .tag {
-            background-color: #eff6ff;
-            color: var(--primary-color);
-            padding: 0.5rem 1rem;
-            border-radius: 2rem;
-            font-size: 0.9rem;
-            font-weight: 500;
+        .section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #57606f;
+            margin-bottom: 1.5rem;
         }
 
-        /* 作品网格 */
-        .grid {
+        /* 照片/回憶網格 */
+        .memory-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 1.5rem;
+            margin-top: 2rem;
         }
 
-        .card {
-            border: 1px solid #e2e8f0;
+        .memory-card {
+            background: #fff;
             padding: 1.5rem;
-            border-radius: 0.5rem;
-            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 16px;
+            border-left: 4px solid var(--primary-pink);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
-        }
-
-        .card h3 {
+        .memory-card h3 {
+            color: var(--text-dark);
+            font-size: 1.2rem;
             margin-bottom: 0.5rem;
-            color: var(--primary-color);
         }
 
-        /* 页脚 */
+        /* 呼吸動畫 */
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 4px 15px rgba(255, 107, 129, 0.3); }
+            50% { transform: scale(1.05); text-shadow: 0 10px 30px rgba(255, 107, 129, 0.5); }
+            100% { transform: scale(1); text-shadow: 0 4px 15px rgba(255, 107, 129, 0.3); }
+        }
+
+        /* 頁尾 */
         footer {
             text-align: center;
-            padding: 2rem;
-            color: #94a3b8;
+            padding: 3rem;
+            color: #a4b0be;
             font-size: 0.9rem;
         }
 
-        /* 手机端适配 */
-        @media (max-width: 600px) {
-            nav { flex-direction: column; gap: 1rem; }
-            .header-section h1 { font-size: 2rem; }
+        /* RWD 手機版適配 */
+        @media (max-width: 768px) {
+            nav { justify-content: center; }
+            nav ul { display: none; } /* 手機端隱藏導覽選單簡化視覺 */
+            .love-title { font-size: 3.2rem; }
+            .section { padding: 2rem; }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <div class="logo">MyWebsite</div>
+        <div class="logo">Forever ❤</div>
         <ul>
-            <li><a href="#about">关于我</a></li>
-            <li><a href="#portfolio">我的作品</a></li>
-            <li><a href="#contact">联系方式</a></li>
+            <li><a href="#story">我們的故事</a></li>
+            <li><a href="#memories">甜蜜瞬間</a></li>
+            <li><a href="#message">悄悄話</a></li>
         </ul>
     </nav>
 
+    <header class="hero">
+        <h1 class="love-title">我愛JXQ</h1>
+        <p>世界萬千，唯獨鍾情於你</p>
+        <a href="#story" class="cta-btn">開啟探索</a>
+    </header>
+
     <div class="container">
-        <header class="header-section">
-            <div class="avatar">Hi</div>
-            <h1>你好，我是 你的名字</h1>
-            <p>这里写一句你自己的个性签名或者一句话简介</p>
-        </header>
-
-        <section id="about" class="section">
-            <h2>关于我</h2>
-            <p style="margin-bottom: 1rem;">这里可以详细介绍一下你自己。比如你的爱好、你正在做的事情，或者你建这个网站的目的。随心所欲地写你想让别人看到的内容吧！</p>
-            <div class="tags">
-                <span class="tag">💻 冲浪高手</span>
-                <span class="tag">📸 摄影爱好者</span>
-                <span class="tag">🎵 音乐发烧友</span>
-                <span class="tag">📚 爱看书</span>
-            </div>
+        
+        <section id="story" class="section">
+            <h2>📖 我們的故事</h2>
+            <p>這裡可以寫下你們相遇、相識到相知的過程。比如：「在某個陽光燦爛的下午，遇見你是我這輩子最幸運的事。從那一刻起，我的世界便多了一抹最溫暖的粉紅色。」</p>
         </section>
 
-        <section id="portfolio" class="section">
-            <h2>我的作品/经历</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>项目或经历名称 A</h3>
-                    <p>简要描述一下这个项目是什么，或者你在这段经历里收获了什么。</p>
+        <section id="memories" class="section">
+            <h2>✨ 甜蜜瞬間</h2>
+            <p>記錄那些值得銘記的小日子：</p>
+            <div class="memory-grid">
+                <div class="memory-card">
+                    <h3>📅 紀念日 A</h3>
+                    <p>第一次一起看電影、喝第一杯奶茶，點點滴滴都在心裡。</p>
                 </div>
-                <div class="card">
-                    <h3>项目或经历名称 B</h3>
-                    <p>简要描述一下这个项目是什么，或者你在这段经历里收获了什么。</p>
+                <div class="memory-card">
+                    <h3>🗺️ 紀念日 B</h3>
+                    <p>一起去過的地方，走過的路，看過的風景，因為有你而不同。</p>
                 </div>
-                <div class="card">
-                    <h3>项目或经历名称 C</h3>
-                    <p>简要描述一下这个项目是什么，或者你在这段经历里收获了什么。</p>
+                <div class="memory-card">
+                    <h3>🎁 紀念日 C</h3>
+                    <p>那些精心準備的小驚喜，和每一次開心的開懷大笑。</p>
                 </div>
             </div>
         </section>
 
-        <section id="contact" class="section">
-            <h2>联系方式</h2>
-            <p>📧 电子邮箱：your-email@example.com</p>
-            <p>💬 微信/社交账号：YourWechatID</p>
+        <section id="message" class="section">
+            <h2>💌 想對 JXQ 說的話</h2>
+            <p>「願未來的日子裡，歲月溫柔，時光緩慢，我們手牽手一起走過春夏秋冬。」</p>
+            <p style="text-align: right; font-style: italic; color: var(--primary-pink); font-weight: bold;">— 你的名字 留</p>
         </section>
+
     </div>
 
     <footer>
-        <p>© 2026 你的名字. All rights reserved.</p>
+        <p> Made with ❤ for JXQ</p>
     </footer>
 
 </body>
